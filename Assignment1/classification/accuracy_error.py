@@ -36,7 +36,7 @@ def accuracy_score(y_true, y_pred):
     # =============== TODO (students) ===============
 
     # ===============================================
-    raise NotImplementedError("Implement accuracy_score")
+    return float(np.mean(y_true == y_pred))
 
 
 def mean_squared_error(y_true, y_pred):
@@ -77,4 +77,4 @@ def mean_squared_error(y_true, y_pred):
     # =============== TODO (students) ===============
 
     # ===============================================
-    raise NotImplementedError("Implement mean_squared_error")
+    return float(np.mean((y_true - y_pred) ** 2))

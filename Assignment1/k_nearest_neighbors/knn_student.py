@@ -30,13 +30,18 @@ def pairwise_dist(X_test, X_train, metric, mode):
             # =============== TODO (students, REQUIRED) ===============
 
             # =========================================================
-            raise NotImplementedError("Implement L2 two_loops")
+            dists = np.empty((Nte, Ntr), dtype=np.float64)
+            for i in range(Nte):
+                for j in range(Ntr):
+                    dists[i, j] = np.linalg.norm(X_test[i] - X_train[j])
+            return dists
 
         elif mode == "no_loops":
             # =============== TODO (students, REQUIRED) ===============
 
             # =========================================================
-            raise NotImplementedError("Implement L2 no_loops")
+            squared = np.sum(X_test ** 2, axis=1)[:, None] + np.sum(X_train ** 2, axis=1)[None, :] - 2 * X_test @ X_train.T
+            return np.sqrt(np.maximum(squared, 0.0))
 
         else:
             raise ValueError("Unknown mode for L2.")
@@ -45,7 +50,9 @@ def pairwise_dist(X_test, X_train, metric, mode):
         # =============== TODO (students, REQUIRED) ===============
 
         # ================================================
-        raise NotImplementedError("cosine distance")
+        norms = np.linalg.norm(X_test, axis=1)[:, None] * np.linalg.norm(X_train, axis=1)[None, :]
+        similarity = np.divide(X_test @ X_train.T, norms, out=np.zeros((Nte, Ntr)), where=norms > 0)
+        return 1.0 - np.clip(similarity, -1.0, 1.0)
     else:
         raise ValueError("metric must be 'l2' or 'cosine'.")
 
@@ -60,6 +67,10 @@ def knn_predict(X_test, X_train, y_train, k, metric, mode):
     -------
     y_pred : (Nte,) int
     """
+    if not isinstance(k, (int, np.integer)) or not 1 <= k <= len(X_train):
+        raise ValueError("k must be an integer between 1 and the training sample count.")
+    if len(np.asarray(y_train).reshape(-1)) != len(X_train):
+        raise ValueError("Training samples and labels must have the same length.")
     dists = pairwise_dist(X_test, X_train, metric=metric, mode=mode)
     y_train = np.asarray(y_train).reshape(-1).astype(int)
     Nte = dists.shape[0]
@@ -72,7 +83,8 @@ def knn_predict(X_test, X_train, y_train, k, metric, mode):
         # =============== TODO (students, REQUIRED) ===============
 
         # ===========================================
-        raise NotImplementedError("Implement majority vote in knn_predict")
+        labels, counts = np.unique(neighbors, return_counts=True)
+        y_pred[i] = labels[np.argmax(counts)]
 
     return y_pred
 
@@ -90,7 +102,12 @@ def select_k_by_validation(X_train, y_train, X_val, y_val, ks: List[int], metric
     # =============== TODO (students, REQUIRED) ===============
 
     # =========================================================
-    raise NotImplementedError("Implement select_k_by_validation")
+    ks = list(ks)
+    if not ks:
+        raise ValueError("ks must not be empty.")
+    accs = [float(np.mean(knn_predict(X_val, X_train, y_train, k, metric, mode) == np.asarray(y_val).reshape(-1))) for k in ks]
+    best_index = min(range(len(ks)), key=lambda i: (-accs[i], ks[i]))
+    return int(ks[best_index]), accs
 
 
 def run_with_visualization(metric="l2", mode="no_loops"):
