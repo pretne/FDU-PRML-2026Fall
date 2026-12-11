@@ -1,3 +1,6 @@
 # solutions only
 Assignment1/k_nearest_neighbors/knn_groundtruth.py
 Assignment2/cifake/solution/
+
+# CIFAKE images, downloaded archive, and tensor cache are not submission files.
+Assignment2/cifake/data/

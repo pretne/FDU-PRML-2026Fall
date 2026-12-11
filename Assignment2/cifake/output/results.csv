@@ -1,0 +1,12 @@
+part,task,method,metric,value,seconds
+Part 1,classification,linear SVM (raw pixels),test_accuracy,0.6614,5.4
+Part 1,classification,PCA-100 + RFF-8192 + linear SVM (~ RBF SVM),test_accuracy,0.7851,8.5
+Part 2,clustering,"2-means on PCA-50, cluster/label agreement",cluster_label_agreement,0.5895,0.5
+Part 2,anomaly_detection,"K-Means(64) centroid distance, REAL only",test_auroc,0.5737,0.9
+Part 2,anomaly_detection,"PCA-100 reconstruction error, REAL only",test_auroc,0.6652,0.0
+Part 3,classification,"MLP (256,)",test_accuracy,0.8372,13.3
+Part 3,classification,"MLP (512, 256)",test_accuracy,0.8537,16.4
+Part 3,classification,"MLP (1024, 512, 256)",test_accuracy,0.8598,19.3
+Part 4,classification,CNN baseline (AdamW),test_accuracy,0.956,33.4
+Part 4,classification,"CNN (SGD + momentum, lr=0.05)",test_accuracy,0.9577,30.3
+Part 4,classification,CNN + BatchNorm + dropout + augmentation,test_accuracy,0.9618,44.4
